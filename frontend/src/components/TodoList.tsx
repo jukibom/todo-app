@@ -11,7 +11,12 @@ function TodoList() {
     // initial load
     useEffect(() => { loadTodos(); }, [])
 
+    async function sleep(timeMs: number) {
+        return new Promise(resolve => setTimeout(resolve, timeMs));
+    }
+    
     async function loadTodos() {
+        await sleep(1000);
         const response = await fetch("http://localhost:3000/todos");
         const todos = await response.json();
         setTodos(todos);
