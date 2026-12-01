@@ -1,22 +1,14 @@
 ﻿import Fastify from "fastify"; 
 import cors from "@fastify/cors"
 
+import type {Todo, TodoPost} from "../../shared/src/Todo.ts";
+
 const app = Fastify();
 
 await app.register(cors, { 
     origin: "http://localhost:5173", 
     methods: [ "GET", "POST", "PUT", "DELETE" ] 
 });
-
-type Todo = TodoPost & {
-    id: number;
-}
-
-type TodoPost = {
-    parent?: number;
-    contents: string;
-    completed: boolean;
-}
 
 const todos: Todo[] = [
     { id: 1, contents: "Buy milk", completed: false },

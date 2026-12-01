@@ -1,5 +1,5 @@
 ﻿import {useEffect, useState} from "react";
-import type {Todo} from "./Model/Todo.ts";
+import type {Todo} from "../../shared/src/Todo.ts";
 
 function TodoList() {
     
