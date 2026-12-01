@@ -4,10 +4,9 @@ import type {Todo} from "../../shared/src/Todo.ts";
 function TodoList() {
     
     const [loading, setLoading] = useState<boolean>(true);
-
-    // TODO: this needs to sync with backend!
     const [todos, setTodos] = useState<Array<Todo>>([]);
 
+    // initial load
     useEffect(() => { loadTodos(); }, [])
 
     async function loadTodos() {
@@ -91,8 +90,6 @@ function TodoList() {
     if (loading) {return <p>Loading...</p>}
     return (
         <>
-            {/*TODO: Loading gate here! if loading show loading otherwise do the stuff below?*/}
-
             {/*TODO: Align left (css is centred), add indenting?*/}
             {todos.map(lineItem =>
                 <p key={lineItem.id}>
