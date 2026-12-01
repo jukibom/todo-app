@@ -1,6 +1,7 @@
 ﻿import {useEffect, useState} from "react";
 import type {Todo} from "../../../shared/src/Todo.ts";
 import TodoItem from "./TodoItem.tsx";
+import "./TodoList.css";
 
 function TodoList() {
     
@@ -91,43 +92,20 @@ function TodoList() {
     if (loading) {return <p>Loading...</p>}
     return (
         <>
-            {/*TODO: Align left (css is centred), add indenting?*/}
-            {todos.map(lineItem =>
-                <p key={lineItem.id}>
-                    {/*<input*/}
-                    {/*    type="checkbox"*/}
-                    {/*    checked={lineItem.completed}*/}
-                    {/*    id={`item-row-${lineItem.id}`}*/}
-                    {/*    onChange={() => {*/}
-                    {/*        lineItem.completed = !lineItem.completed;*/}
-                    {/*        updateTodo(lineItem);*/}
-                    {/*    }}*/}
-                    {/*/>*/}
-                    
-                    {/*<label htmlFor={`item-row-${lineItem.id}`}> {lineItem.contents}</label>*/}
-                    
-                    {/*/!*TODO: actually style this and layout properly*!/*/}
-                    {/*<button*/}
-                    {/*    type="button"*/}
-                    {/*    className="btn"*/}
-                    {/*    onClick={() => {*/}
-                    {/*        deleteTodo(lineItem.id);*/}
-                    {/*    }}*/}
-                    {/*>*/}
-                    {/*    x*/}
-                    {/*</button>*/}
-                    <TodoItem todo={lineItem} onUpdate={updateTodo} onDelete={deleteTodo} />
-                </p>
-            )}
-            <button
-                type="button"
-                className="btn"
-                onClick={() => {
-                    createTodo("New Todo");
-                }}
-            >
-                +
-            </button>
+            <div className="todo-list">
+                {todos.map(lineItem =>
+                    <TodoItem key={lineItem.id} todo={lineItem} onUpdate={updateTodo} onDelete={deleteTodo} />
+                )}
+                <button
+                    type="button"
+                    className="add-btn"
+                    onClick={() => {
+                        createTodo("New Todo");
+                    }}
+                >
+                    ➕
+                </button>
+            </div>
         </>
     )
 }

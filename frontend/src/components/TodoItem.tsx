@@ -1,5 +1,6 @@
 ﻿import type {Todo} from "../../../shared/src/Todo.ts";
 import {useEffect, useRef, useState} from "react";
+import "./TodoItem.css";
 
 type TodoItemProps = {
     todo: Todo;
@@ -40,47 +41,57 @@ function TodoItem(props: TodoItemProps) {
     
     return (
         <>
-            <input
-                type="checkbox"
-                checked={props.todo.completed}
-                id={`item-row-${props.todo.id}`}
-                onChange={() => {
-                    props.todo.completed = !props.todo.completed;
-                    props.onUpdate(props.todo);
-                }}
-            />
-
-            {isEditing ? (
+            <div className="todo-row" onClick={startEdit}>
                 <input
-                    ref={inputRef}
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    onBlur={saveEdit}
-                    onKeyDown={(event) => {
-                        if (event.key === 'Enter') {
-                            saveEdit();
-                        }
-                        if (event.key === 'Escape') {
-                            cancelEdit();
-                        }
+                    type="checkbox"
+                    checked={props.todo.completed}
+                    onChange={() => {
+                        props.todo.completed = !props.todo.completed;
+                        props.onUpdate(props.todo);
+                        cancelEdit();
                     }}
                 />
-            ) : (
-                <label htmlFor={`item-row-${props.todo.id}`} onClick={startEdit}>
-                    {props.todo.contents}
-                </label>
-            )}
-
-            {/*TODO: actually style this and layout properly*/}
-            <button
-                type="button"
-                className="btn"
-                onClick={() => {
-                    props.onDelete(props.todo.id);
-                }}
-            >
-                x
-            </button>
+    
+                {isEditing ? (
+                    <input
+                        ref={inputRef}
+                        className="todo-label editing"
+                        value={draft}
+                        onChange={(event) => setDraft(event.target.value)}
+                        onBlur={saveEdit}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter') {
+                                saveEdit();
+                            }
+                            if (event.key === 'Escape') {
+                                cancelEdit();
+                            }
+                        }}
+                    />
+                ) : (
+                    <span 
+                        className={
+                            props.todo.completed
+                                ? "todo-label completed"
+                                : "todo-label"
+                        }
+                        onClick={startEdit}
+                    >
+                        {props.todo.contents}
+                    </span>
+                )}
+    
+                <button
+                    type="button"
+                    className="delete-btn"
+                    onClick={() => {
+                        props.onDelete(props.todo.id);
+                        cancelEdit();
+                    }}
+                >
+                    ❌
+                </button>
+            </div>
         </>
     )
 }

@@ -1,0 +1,29 @@
+﻿.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.add-btn {
+    opacity: 0;
+    font-variant-emoji: text;
+    background: #242424;
+    color: #999999;
+    border-radius: 8px;
+    border-color: #00000000;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;    
+    transition: opacity 0.15s ease;
+}
+
+.todo-list:hover .add-btn {
+    opacity: 0.2;
+    transition: opacity 0.15s ease;
+}
+
+.todo-list:hover .add-btn:hover {
+    opacity: 1;
+    transition: opacity 0.15s ease;
+    background: #243a68;
+}
