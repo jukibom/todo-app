@@ -1,10 +1,18 @@
 ﻿import { useState  } from "react";
+import type {Todo} from "./Model/Todo.ts";
+
 import './App.css'
 
 function App() {
     
+    
     // TODO: this needs to sync with backend!
-    const [todo, setTodo] = useState<Array<string>>(["do thing", "do other thing"])
+    const [todos, setTodos] = useState<Array<Todo>>([
+        { id: 1, contents: "do thing", completed: true },
+        { id: 2, contents: "do other thing", completed: false },
+    ])
+    
+    const [idCounter, setIdCounter] = useState<number>(3)
     
     return (
         <>
@@ -12,28 +20,41 @@ function App() {
             <h2>Isn't web dev fun?</h2>
 
             {/*TODO: Align left (css is centred), add indenting?*/}
-            {todo.map((item, index) => 
-                <>
-                    <p key={index}>
-                        {item}
-                        
-                        {/*TODO: actually style this and layout properly*/}
-                        <button
-                            type="button"
-                            className="btn"
-                            onClick={() => {
-                                setTodo(todo.filter((_, i) => i !== index))
-                            }}
-                        >
-                            x
-                        </button>
-                    </p>
-                </>
+            {todos.map(lineItem => 
+                <p key={lineItem.id}>
+                    <input 
+                        type="checkbox" 
+                        checked={lineItem.completed} 
+                        id={`item-row-${lineItem.id}`} 
+                        onClick={() => setTodos(
+                            todos.map((todo) => todo.id === lineItem.id 
+                                ? { ...todo, completed: !todo.completed } 
+                                : todo
+                            ))}
+                    />
+
+                    {lineItem.id}
+                    <label htmlFor={`item-row-${lineItem.id}`}> {lineItem.contents}</label>
+                    
+                    {/*TODO: actually style this and layout properly*/}
+                    <button
+                        type="button"
+                        className="btn"
+                        onClick={() => {
+                            setTodos(todos.filter((todo) => todo.id !== lineItem.id))
+                        }}
+                    >
+                        x
+                    </button>
+                </p>
             )}
             <button
                 type="button"
                 className="btn"
-                onClick={() => setTodo([...todo, "New Item"])}
+                onClick={() => {
+                    setTodos([...todos, { id: idCounter, completed: false, contents: "New Item" }]);
+                    setIdCounter(idCounter + 1);
+                }}
             >
                 +
             </button>
