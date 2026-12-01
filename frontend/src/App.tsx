@@ -1,4 +1,4 @@
-﻿import { useState  } from "react";
+﻿import {useEffect, useState} from "react";
 import type {Todo} from "./Model/Todo.ts";
 
 import './App.css'
@@ -11,8 +11,13 @@ function App() {
         { id: 1, contents: "do thing", completed: true },
         { id: 2, contents: "do other thing", completed: false },
     ])
-    
     const [idCounter, setIdCounter] = useState<number>(3)
+    
+    useEffect(() => {
+        fetch("http://localhost:3000/todos")
+            .then(response => response.json())
+            .then(data => setTodos(data))
+    })
     
     return (
         <>
@@ -26,7 +31,7 @@ function App() {
                         type="checkbox" 
                         checked={lineItem.completed} 
                         id={`item-row-${lineItem.id}`} 
-                        onClick={() => setTodos(
+                        onChange={() => setTodos(
                             todos.map((todo) => todo.id === lineItem.id 
                                 ? { ...todo, completed: !todo.completed } 
                                 : todo
