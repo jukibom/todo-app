@@ -96,3 +96,31 @@ input[type="checkbox"]:hover {
 .delete-btn:hover {
     color: #dd4444;
 }
+
+.todo-row:nth-child(7n + 1) {
+    border-left: 4px solid red;
+}
+
+.todo-row:nth-child(7n + 2) {
+    border-left: 4px solid orange;
+}
+
+.todo-row:nth-child(7n + 3) {
+    border-left: 4px solid yellow;
+}
+
+.todo-row:nth-child(7n + 4) {
+    border-left: 4px solid green;
+}
+
+.todo-row:nth-child(7n + 5) {
+    border-left: 4px solid blue;
+}
+
+.todo-row:nth-child(7n + 6) {
+    border-left: 4px solid indigo;
+}
+
+.todo-row:nth-child(7n) {
+    border-left: 4px solid violet;
+}
